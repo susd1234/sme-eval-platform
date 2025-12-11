@@ -1,6 +1,5 @@
-# RAG Evaluation Platform (Powered by Agentic AI)
+# RAG Evaluation Platform
 
-A comprehensive **full-stack RAG Evaluation Platform** that employs a sophisticated multi-agent AI system to evaluate AI responses across critical quality metrics. This platform combines a modern React frontend with a robust FastAPI backend to provide real-time evaluation capabilities for RAG (Retrieval-Augmented Generation) applications.
 
 ## 🎯 Overview
 
@@ -8,19 +7,7 @@ The AI Assisted SME Evaluation Platform is designed to assess the quality of AI-
 
 - **🎯 Accuracy** - Factual correctness and absence of errors
 - **🔍 Hallucination** - Detection of fabricated or made-up information  
-- **📚 Authoritativeness** - Quality and relevance of citations and sources
-- **💡 Usefulness** - Overall quality, responsiveness, and practical value
 
-### Key Features
-
-- **Multi-Agent Architecture**: Specialized AI agents for each evaluation metric
-- **Real-time Evaluation**: Fast, concurrent processing of evaluation requests
-- **Modern UI**: Beautiful, responsive React frontend with animations
-- **Comprehensive API**: RESTful API with detailed documentation
-- **Flexible Configuration**: Support for multiple LLM providers (GPT, Claude)
-- **File Upload Support**: Evaluate responses with context from uploaded documents
-- **Selective Evaluation**: Choose specific metrics to evaluate
-- **Performance Monitoring**: Built-in health checks and performance metrics
 
 ## 🏗️ Architecture
 
@@ -41,8 +28,6 @@ The AI Assisted SME Evaluation Platform is designed to assess the quality of AI-
 ### Multi-Agent System
 - **AccuracyAgent** - Specialized in fact-checking and accuracy evaluation
 - **HallucinationAgent** - Expert in detecting fabricated information
-- **AuthoritativenessAgent** - Evaluates citation quality and source authority
-- **UsefulnessAgent** - Assesses overall response quality and utility
 
 ## 🚀 Quick Start
 
@@ -114,7 +99,6 @@ Create a `.env` file in the `agen-sme-eval-be` directory:
 
 ```env
 # Application Settings
-PORT=9777
 ENVIRONMENT=development
 
 # Model Configuration  
@@ -142,97 +126,6 @@ The platform supports multiple LLM providers:
 
 Set `MODEL_PROVIDER=gpt` or `MODEL_PROVIDER=claude` in your `.env` file.
 
-## 📡 API Reference
-
-### Base URL
-```
-http://localhost:9777/api/v1
-```
-
-### Core Endpoints
-
-#### 1. Evaluate Response
-**POST** `/evaluation/evaluate`
-
-Evaluate an AI response across selected quality metrics.
-
-**Request Body:**
-```json
-{
-  "model": ["gpt-4o-mini"],
-  "eval_metrices": ["Accuracy", "Hallucination", "Authoritativeness", "Usefulness"],
-  "user_query": "Is a verbal employment contract enforceable in California?",
-  "ai_response": "Yes, verbal employment contracts are generally enforceable...",
-  "chunk_1": "California Employment Contract Law\nSource: Labor Code Section 2922...",
-  "chunk_2": "Verbal Contract Enforceability Standards\nSource: Foley v. Interactive Data Corp...",
-  "chunk_3": "Evidence Requirements for Oral Agreements\nSource: Guz v. Bechtel National, Inc...",
-  "chunk_4": "",
-  "chunk_5": "",
-  "uploaded_file": {
-    "name": "legal_document.pdf",
-    "content": "Document content as text...",
-    "type": "application/pdf",
-    "size": 1024
-  }
-}
-```
-
-**Response:**
-```json
-{
-  "accuracy": {
-    "metric": "Accuracy",
-    "rating": "Great",
-    "score": 3,
-    "badge": "Platinum",
-    "reasoning": "Response contains accurate legal information..."
-  },
-  "hallucination": {
-    "metric": "Hallucination", 
-    "rating": "Great",
-    "score": 3,
-    "badge": "Platinum",
-    "reasoning": "No fabricated information detected..."
-  },
-  "authoritativeness": {
-    "metric": "Authoritativeness",
-    "rating": "Great", 
-    "score": 3,
-    "badge": "Platinum",
-    "reasoning": "Citations are relevant and authoritative..."
-  },
-  "usefulness": {
-    "metric": "Usefulness",
-    "rating": "Great",
-    "score": 3, 
-    "badge": "Platinum",
-    "reasoning": "Response is comprehensive and helpful..."
-  },
-  "overall": {
-    "overall_rating": "Great",
-    "overall_score": 3.0,
-    "overall_badge": "Platinum", 
-    "summary": "Excellent response across all evaluation criteria"
-  },
-  "evaluation_id": "eval_123456789",
-  "processing_time": 15.23
-}
-```
-
-#### 2. Get Evaluation Metrics
-**GET** `/evaluation/metrics`
-
-Get detailed information about evaluation metrics and rating scales.
-
-#### 3. System Health Check
-**GET** `/evaluation/system/health`
-
-Check system health and configuration status.
-
-#### 4. Test Evaluation
-**POST** `/evaluation/test`
-
-Test the evaluation system with a sample request.
 
 #### 5. Test Single Metric
 **POST** `/evaluation/test/single-metric`
@@ -264,17 +157,6 @@ Detects fabricated or made-up information in the response.
 - Flags invented legal concepts
 - Verifies reference authenticity
 
-### 3. Authoritativeness  
-Assesses the quality and relevance of citations and sources.
-- Evaluates source hierarchy (primary vs secondary)
-- Checks jurisdictional relevance
-- Assesses currency and validity
-
-### 4. Usefulness
-Evaluates overall response quality and practical value.
-- Assesses responsiveness to query
-- Evaluates completeness and organization
-- Considers practical applicability
 
 ## 🎨 Frontend Features
 
@@ -314,52 +196,6 @@ cd agen-sme-eval-ui-react
 npm test
 ```
 
-## 📁 Project Structure
-
-```
-sme-eval-platform/
-├── agen-sme-eval-be/              # Backend (FastAPI)
-│   ├── app.py                     # Main FastAPI application
-│   ├── main.py                    # Application entry point
-│   ├── src/
-│   │   ├── agents.py              # AutoGen Core evaluation agents
-│   │   ├── api.py                 # FastAPI routes and endpoints
-│   │   ├── config.py              # Configuration management
-│   │   ├── models.py              # Pydantic data models
-│   │   ├── orchestrator_factory.py # Agent orchestration
-│   │   ├── proxy_client.py        # LiteLLM client interface
-│   │   └── logging_utils.py       # Enhanced logging utilities
-│   ├── agents_config/             # Agent configuration files
-│   │   ├── accuracy_agent.yaml
-│   │   ├── hallucination_agent.yaml
-│   │   ├── authoritativeness_agent.yaml
-│   │   └── usefulness_agent.yaml
-│   ├── examples/                  # API usage examples
-│   ├── requirements.txt           # Python dependencies
-│   ├── pyproject.toml            # Project configuration
-│   └── env.example               # Environment configuration template
-├── agen-sme-eval-ui-react/        # Frontend (React)
-│   ├── src/
-│   │   ├── components/            # React components
-│   │   │   ├── Header.tsx
-│   │   │   ├── EvaluationForm.tsx
-│   │   │   ├── ResultsDisplay.tsx
-│   │   │   ├── SystemStatus.tsx
-│   │   │   └── LoadingSpinner.tsx
-│   │   ├── services/              # API services
-│   │   │   └── api.ts
-│   │   ├── types/                 # TypeScript type definitions
-│   │   │   └── evaluation.ts
-│   │   ├── App.tsx                # Main application component
-│   │   └── index.tsx              # Application entry point
-│   ├── public/                    # Static assets
-│   ├── package.json               # Node.js dependencies
-│   └── tailwind.config.js         # Tailwind CSS configuration
-├── launch-full-stack.sh           # Full stack launch script
-├── launch-frontend.sh             # Frontend only launch script
-├── launch.sh                      # Backend only launch script
-└── README.md                      # This file
-```
 
 ## 📈 Performance
 
@@ -419,7 +255,6 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 COPY . .
-EXPOSE 9777
 CMD ["python", "app.py"]
 ```
 
